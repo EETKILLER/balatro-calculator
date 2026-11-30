@@ -308,7 +308,7 @@ class Hand {
   breakdownPlusChips(cards, chips, modifier = false) {
     this.breakdown.push({
       cards: cards,
-      description: `${chipc}+${chips}${endc} Chips`,
+      description: `${chipc}+${chips}${endc} 筹码`,
       chips: this.chips,
       mult: this.mult,
       modifier
@@ -318,7 +318,7 @@ class Hand {
   breakdownPlusMult(cards, mult, modifier = false) {
     this.breakdown.push({
       cards: cards,
-      description: `${multc}+${mult}${endc} Mult`,
+      description: `${multc}+${mult}${endc} 倍率`,
       chips: this.chips,
       mult: this.mult,
       modifier
@@ -328,7 +328,7 @@ class Hand {
   breakdownTimesMult(cards, mult, modifier = false) {
     this.breakdown.push({
       cards: cards,
-      description: `${prodc}${mult}${endc} Mult`,
+      description: `${prodc}${mult}${endc} 倍率`,
       chips: this.chips,
       mult: this.mult,
       modifier
@@ -432,7 +432,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [joker],
-                description: `${multc}+0${endc} - ${multc}+23${endc}`,
+                description: `${multc}+0${endc} 至 ${multc}+23${endc} 倍率`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -805,7 +805,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card],
-                  description: `Lucky?`,
+                  description: '幸运牌触发判定',
                   chips: this.chips,
                   mult: this.mult,
                   modifier: true
@@ -916,7 +916,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: `gain ${moneyc}$4${endc}`,
+                  description: `获得 ${moneyc}$4${endc}`,
                   chips: this.chips,
                   mult: this.mult
                 });
@@ -965,7 +965,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: `${probc}${this.chanceMultiplier >= 2 ? '' : 1 * this.chanceMultiplier + ' in 2 '}${endc}gain ${moneyc}$2${endc}`,
+                  description: `${this.chanceMultiplier >= 2 ? '' : `有 ${probc}${this.chanceMultiplier}/2${endc} 概率`}获得 ${moneyc}$2${endc}`,
                   chips: this.chips,
                   mult: this.mult
                 });
@@ -1011,7 +1011,7 @@ class Hand {
                   else if(this.bd) {
                     this.breakdown.push({
                       cards: [card, joker],
-                      description: `${probc}${1 * this.chanceMultiplier} in 2${endc} ${prodc}1.5${endc}`,
+                      description: `有 ${probc}${this.chanceMultiplier}/2${endc} 概率获得 ${prodc}1.5${endc} 倍率`,
                       chips: this.chips,
                       mult: this.mult
                     });
@@ -1039,7 +1039,7 @@ class Hand {
                   else if(this.bd) {
                     this.breakdown.push({
                       cards: [card, joker],
-                      description: `${probc}${1 * this.chanceMultiplier} in 2${endc} ${prodc}1.5${endc}`,
+                      description: `有 ${probc}${this.chanceMultiplier}/2${endc} 概率获得 ${prodc}1.5${endc} 倍率`,
                       chips: this.chips,
                       mult: this.mult
                     });
@@ -1089,7 +1089,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: `gain ${chipc}+5${endc} Chips`,
+                description: `此牌永久增加 ${chipc}5${endc} 筹码`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -1150,7 +1150,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: `gain ${moneyc}$4${endc}`,
+                  description: `获得 ${moneyc}$4${endc}`,
                   chips: this.chips,
                   mult: this.mult
                 });
@@ -1177,7 +1177,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: `${probc}${this.chanceMultiplier >= 2 ? '' : 1 * this.chanceMultiplier + ' in 2 '}${endc}gain ${moneyc}$2${endc}`,
+                description: `${this.chanceMultiplier >= 2 ? '' : `有 ${probc}${this.chanceMultiplier}/2${endc} 概率`}获得 ${moneyc}$2${endc}`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -1189,7 +1189,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: 'gain ${chipc}+5${endc} Chips',
+                description: `此牌永久增加 ${chipc}5${endc} 筹码`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -1222,7 +1222,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: 'gain ${chipc}+5${endc} Chips',
+                description: `此牌永久增加 ${chipc}5${endc} 筹码`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -1238,7 +1238,7 @@ class Hand {
         if(this.bd) {
           this.breakdown.push({
             cards: [card],
-            description: 'Retrigger',
+            description: '额外触发',
             chips: this.chips,
             mult: this.mult,
             retrigger: true
@@ -1258,7 +1258,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: '额外触发',
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1274,7 +1274,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: '额外触发',
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1290,14 +1290,14 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: '额外触发',
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
                 });
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: '额外触发',
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1315,7 +1315,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: '额外触发',
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1330,7 +1330,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: 'Retrigger',
+                description: '额外触发',
                 chips: this.chips,
                 mult: this.mult,
                 retrigger: true
@@ -1355,7 +1355,7 @@ class Hand {
       if(this.bd) {
         this.inHandBreakdown.push({
           cards: [card],
-          description: `${prodc}1.5${endc} Mult`,
+          description: `${prodc}1.5${endc} 倍率`,
           chips: this.compiledInHandTimesMult,
           mult: this.compiledInHandPlusMult
         });
@@ -1374,7 +1374,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: `${multc}+${2 * (card[RANK] === ACE ? 11 : Math.min(10, card[RANK] + 2))}${endc} Mult`,
+                description: `${multc}+${2 * (card[RANK] === ACE ? 11 : Math.min(10, card[RANK] + 2))}${endc} 倍率`,
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult
               });
@@ -1389,7 +1389,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: `${multc}+13${endc} Mult`,
+                description: `${multc}+13${endc} 倍率`,
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult
               });
@@ -1405,7 +1405,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: `${prodc}1.5${endc} Mult`,
+                description: `${prodc}1.5${endc} 倍率`,
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult
               });
@@ -1421,7 +1421,7 @@ class Hand {
         if(this.bd) {
           this.inHandBreakdown.push({
             cards: [card],
-            description: 'Retrigger',
+            description: '额外触发',
             chips: this.compiledInHandTimesMult,
             mult: this.compiledInHandPlusMult,
             retrigger: true
@@ -1439,7 +1439,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: 'Retrigger',
+                description: '额外触发',
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult,
                 retrigger: true
@@ -1747,7 +1747,7 @@ class Hand {
         if(this.bd) {
           this.breakdown.push({
             cards: this.involvedCards,
-            description: 'The Fint',
+            description: '燧石',
             chips: this.compiledChips,
             mult: this.compiledMult.slice()
           });
@@ -1779,7 +1779,7 @@ class Hand {
           if(this.bd) {
             this.breakdown.push({
               cards: [joker],
-              description: `${chipc}+${(joker[VALUE] - extra) * 25}${endc} Chips`,
+              description: `${chipc}+${(joker[VALUE] - extra) * 25}${endc} 筹码`,
               chips: this.compiledChips,
               mult: this.compiledMult.slice()
             });
@@ -1857,7 +1857,7 @@ class Hand {
           if(this.bd) {
             this.breakdown.push({
               cards: [joker],
-              description: `${chipc}+${joker[VALUE] * 8}${endc} Chips`,
+              description: `${chipc}+${joker[VALUE] * 8}${endc} 筹码`,
               chips: this.compiledChips,
               mult: this.compiledMult.slice()
             });
@@ -2234,7 +2234,7 @@ class Hand {
         if(this.bd) {
           this.breakdown.push({
             cards: [card],
-            description: card[ENHANCEMENT] === STONE ? 'Stone' : `${rankNames[card[RANK]]} of ${card[ENHANCEMENT] === WILD ? 'Wild' : suitNames[card[SUIT]]}`,
+            description: card[ENHANCEMENT] === STONE ? '石头牌' : `${card[ENHANCEMENT] === WILD ? '万能牌' : zhSuits[card[SUIT]]} ${zhRanks[card[RANK]]}`,
             chips: this.chips,
             mult: this.mult,
             newCard: true
@@ -2288,7 +2288,7 @@ class Hand {
       if(this.bd) {
         this.breakdown.push({
           cards: [],
-          description: `Observatory: ${prodc}${1.5 ** ObservatoryScore}${endc} Mult`,
+          description: `天文台 ${prodc}${1.5 ** ObservatoryScore}${endc} 倍率`,
           chips: this.chips,
           mult: this.mult
         });
@@ -2306,7 +2306,7 @@ class Hand {
       if(this.bd) {
         this.breakdown.push({
           cards: [],
-          description: `Plasma Deck`,
+          description: '等离子牌组',
           chips: normalizeBig(this.mult),//this.mult[0] * (10 ** this.mult[1]),
           mult: this.mult
         });

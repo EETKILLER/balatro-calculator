@@ -1,11 +1,9 @@
-# Balatro Calculator
+# 小丑牌计算器 · 简体中文版
 
-[Go to site](https://efhiii.github.io/balatro-calculator/)
+[打开网页计算器](https://eetkiller.github.io/balatro-calculator/)
 
-This tool lets you input a [Balatro](https://www.playbalatro.com/) hand with a specific scenario of jokers, hand upgrades, and drawn cards, and calculates what the highest scoring play is while showing you both what the play is and what it scores.
+输入手牌、小丑牌和牌型等级，即可试算本手得分、比较出牌组合和小丑牌顺序。计分明细会列出每一步的筹码和倍率变化。添加小丑牌时可以搜中文名称，也可以用英文原名查找。
 
-You can also use this tool to try and conceive of your "perfect hand" to see what it would score.
+本项目基于 [EFHIII 的 Balatro Calculator](https://github.com/EFHIII/balatro-calculator)。部分小丑牌的模拟可能与游戏实际效果有差异。
 
-Currently, a couple of the jokers may not work correctly, but most of them do.
-
-font used: https://managore.itch.io/m6x11
+像素字体来自 [m6x11](https://managore.itch.io/m6x11)。项目使用 [MIT 许可证](LICENSE)。

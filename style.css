@@ -51,21 +51,6 @@ html[lang="zh-CN"] body {
   font-family: 'm6x11Plus', "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
 }
 
-.languageControl {
-  text-align: right;
-  padding: 0.35rem 0.75rem;
-}
-
-.languageControl select {
-  background: #2e4145;
-  color: #fff;
-  border: 1px solid #a1aab7;
-  border-radius: 0.3rem;
-  padding: 0.2rem 0.35rem;
-  font: inherit;
-  font-family: 'm6x11Plus', "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-}
-
 div {
   -webkit-tap-highlight-color: transparent !important;
 }

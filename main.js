@@ -50,8 +50,9 @@ changeTab(0)();
 
 const hands = [
   {
-    name: "Flush Five",
-    planet: "Eris",
+    id: "FlushFive",
+    name: "同花五条",
+    planet: "阋神星",
     mult: 16,
     chips: 160,
     s_mult: 16,
@@ -60,8 +61,9 @@ const hands = [
     l_chips: 50
   },
   {
-    name: "Flush House",
-    planet: "Ceres",
+    id: "FlushHouse",
+    name: "同花葫芦",
+    planet: "谷神星",
     mult: 14,
     chips: 140,
     s_mult: 14,
@@ -70,8 +72,9 @@ const hands = [
     l_chips: 40
   },
   {
-    name: "Five of a Kind",
-    planet: "Planet X",
+    id: "FiveofaKind",
+    name: "五条",
+    planet: "X行星",
     mult: 12,
     chips: 120,
     s_mult: 12,
@@ -80,8 +83,9 @@ const hands = [
     l_chips: 35
   },
   {
-    name: "Straight Flush",
-    planet: "Neptune",
+    id: "StraightFlush",
+    name: "同花顺",
+    planet: "海王星",
     mult: 8,
     chips: 100,
     s_mult: 8,
@@ -90,8 +94,9 @@ const hands = [
     l_chips: 40
   },
   {
-    name: "Four of a Kind",
-    planet: "Mars",
+    id: "FourofaKind",
+    name: "四条",
+    planet: "火星",
     mult: 7,
     chips: 60,
     s_mult: 7,
@@ -100,8 +105,9 @@ const hands = [
     l_chips: 30
   },
   {
-    name: "Full House",
-    planet: "Earth",
+    id: "FullHouse",
+    name: "葫芦",
+    planet: "地球",
     mult: 4,
     chips: 40,
     s_mult: 4,
@@ -110,8 +116,9 @@ const hands = [
     l_chips: 25
   },
   {
-    name: "Flush",
-    planet: "Jupiter",
+    id: "Flush",
+    name: "同花",
+    planet: "木星",
     mult: 4,
     chips: 35,
     s_mult: 4,
@@ -120,8 +127,9 @@ const hands = [
     l_chips: 15
   },
   {
-    name: "Straight",
-    planet: "Saturn",
+    id: "Straight",
+    name: "顺子",
+    planet: "土星",
     mult: 4,
     chips: 30,
     s_mult: 4,
@@ -130,8 +138,9 @@ const hands = [
     l_chips: 30
   },
   {
-    name: "Three of a Kind",
-    planet: "Venus",
+    id: "ThreeofaKind",
+    name: "三条",
+    planet: "金星",
     mult: 3,
     chips: 30,
     s_mult: 3,
@@ -140,8 +149,9 @@ const hands = [
     l_chips: 20
   },
   {
-    name: "Two Pair",
-    planet: "Uranus",
+    id: "TwoPair",
+    name: "两对",
+    planet: "天王星",
     mult: 2,
     chips: 20,
     s_mult: 2,
@@ -150,8 +160,9 @@ const hands = [
     l_chips: 20
   },
   {
-    name: "Pair",
-    planet: "Mercury",
+    id: "Pair",
+    name: "对子",
+    planet: "水星",
     mult: 2,
     chips: 10,
     s_mult: 2,
@@ -160,8 +171,9 @@ const hands = [
     l_chips: 15
   },
   {
-    name: "High Card",
-    planet: "Pluto",
+    id: "HighCard",
+    name: "高牌",
+    planet: "冥王星",
     mult: 1,
     chips: 5,
     s_mult: 1,
@@ -170,6 +182,10 @@ const hands = [
     l_chips: 10
   }
 ];
+
+function levelLabel(level) {
+  return level + " 级";
+}
 
 const handColors = [
   '#efefef',
@@ -404,14 +420,13 @@ handLevels.innerHTML = '';
 for(let i = 0; i < hands.length; i++) {
   hands[i].level = 1;
   hands[i].planets = 0;
-  hands[i].id = hands[i].name.replace(/ /g,'');
   hands[i].played = 0;
   hands[i].playedThisRound = 0;
   handLevels.innerHTML += `<div class="handLevel" id="${hands[i].id}">
-    <span class="lvlBtn" data-i18n-title="played this round" onclick="togglePlayed(${i})">&nbsp;</span>
+    <span class="lvlBtn" title="本回合已打出" onclick="togglePlayed(${i})">&nbsp;</span>
     <div style="float: left;">&nbsp;#<span contenteditable="true" class="handCount" onfocus="selectAll(this)" oninput="setPlayed(${i})">0</span></div>
     <span contenteditable="true" class="handLvl" onfocus="removeLvlText(${i})" onblur="addLvlText(${i})" oninput="setLevel(${i})">${levelLabel(1)}</span>
-    <span class="handName" data-i18n>${hands[i].name}</span>
+    <span class="handName">${hands[i].name}</span>
     <span class="levelStat">
       <span class="levelStatB">${hands[i].chips}</span>X<span class="levelStatR">${hands[i].mult}</span>
     </span>
@@ -422,7 +437,7 @@ for(let i = 0; i < hands.length; i++) {
     <span class="lvlBtn" onclick="incrementPlanet( 0, ${i})">0</span>
     <span class="lvlBtn" onclick="incrementPlanet( 1, ${i})">+</span>
     <span contenteditable="true" class="handLvl" oninput="setPlanet(${i})" onfocus="selectAll(this)">0</span>
-    <div style="display: flex;"><div style="color: #cef; width: 100%;" data-i18n>${hands[i].planet}</div><div style="width: 100%;" data-i18n>${hands[i].name}</div></dpv>
+    <div style="display: flex;"><div style="color: #cef; width: 100%;">${hands[i].planet}</div><div style="width: 100%;">${hands[i].name}</div></dpv>
   </div>`;
 }
 
@@ -626,12 +641,10 @@ function jokerString(i, j, modifiers) {
   return `${jmodifierClass}" style="mask-position:  -${71*j}px -${95*i}px; background: ${jmodifierPostString}${jmodifierString}url(assets/Jokers.png) -${71*j}px -${95*i}px"`;
 }
 
-function getJokerTooltip(i, j, jokerValue, language = calculatorLanguage) {
-  const english = jokerTexts[i]?.[j];
-  if(!english) return ['WIP', 'WIP'];
-
-  const chinese = language === 'zh-CN' ? zhJokers[english[0]] : undefined;
-  return chinese ? [chinese[0], chinese[1](jokerValue)] : [english[0], eval('`' + english[1] + '`')];
+function getJokerTooltip(i, j, jokerValue) {
+  const name = jokerTexts[i]?.[j]?.[0];
+  const joker = zhJokers[name];
+  return joker ? [joker[0], joker[1](jokerValue)] : ['暂无名称', '暂无说明'];
 }
 
 function jredrawCards() {
@@ -643,9 +656,8 @@ function jredrawCards() {
     if(i === 9) {i++;}
     for(let j = 0; j < 10; j++) {
       const [title, description] = getJokerTooltip(i, j, jokerValue);
-      const englishName = jokerTexts[i]?.[j]?.[0] ?? 'WIP';
-      if(!query || matches(englishName) || matches(zhJokers[englishName]?.[0] ?? '') ||
-          matches(description) || (calculatorLanguage === 'zh-CN' && matches(getJokerTooltip(i, j, jokerValue, 'en')[1]))) {
+      const englishName = jokerTexts[i]?.[j]?.[0] ?? '';
+      if(!query || matches(title) || matches(englishName) || matches(description)) {
         txt += `<div class='tooltip'><div class="jokerCard${jokerString(i, j, jmodifiers)} onclick="addJoker(${i}, ${j})" onmousemove = 'hoverCard(event)' onmouseout = 'noHoverCard(event)'></div><span class='tooltiptext'>` +
         `<div class='title'>${title}</div><br style="display: none">` +
         `<div class='desc'><span class='descContent'>${description}</span></span>` +
@@ -760,8 +772,8 @@ function redrawPlayfield() {
   calculator();
 }
 
-function redrawPlayfieldHTML(updateLink = true) {
-  if(updateLink) compileHand();
+function redrawPlayfieldHTML() {
+  compileHand();
 
   let txt = '';
   for(let id of bestJokers) {
@@ -977,10 +989,10 @@ function modifyJoker(id) {
   modifyingJokerSellValDiv.innerText = playfieldJokers[modifyingJoker].sell;
 
   const [i, j] = playfieldJokers[modifyingJoker].type;
-  const [name, , valueLabel] = jokerTexts[i][j];
+  const valueLabel = zhJokers[jokerTexts[i]?.[j]?.[0]]?.[2];
   if(valueLabel) {
     modifyingJokerValueDiv.style.display = 'inline-block';
-    modifyingJokerValTxt.innerText = calculatorLanguage === 'zh-CN' ? zhJokers[name]?.[2] ?? valueLabel : valueLabel;
+    modifyingJokerValTxt.innerText = valueLabel;
   }
   else {
     modifyingJokerValueDiv.style.display = 'none';
@@ -1268,15 +1280,4 @@ function setupWheelHandlers() {
 
 setupWheelHandlers();
 
-localizePage();
 renderBestPlayName(hands.length - 1);
-languageSelect.addEventListener('change', () => {
-  calculatorLanguage = languageSelect.value;
-  localStorage.setItem('balatro-calculator-language', calculatorLanguage);
-  localizePage();
-  for(let i = 0; i < hands.length; i++) addLvlText(i);
-  renderBestPlayName(Number(bestPlayNameDiv.dataset.handIndex));
-  updateTooltips();
-  jredrawCards();
-  if(tasks === 0) redrawPlayfieldHTML(false);
-});
