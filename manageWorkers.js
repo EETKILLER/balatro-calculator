@@ -408,7 +408,7 @@ function workerMessage(msg) {
       }
       else {
         bestPlayScoreDiv.innerHTML = bigNumberWithCommas(tmpBestLowHand, true) + ' &lt;' + chipIcon + '&lt; ' + bigNumberWithCommas(tmpBestHighHand, true);
-        bestPlayScoreDiv.innerHTML += `<br><span class="EV">长期期望得分</span> ${bigNumberWithCommas(tmpMeanScore, true)}<br><span class="EV">短期典型得分</span> ${bigNumberWithCommas(tmpMedianScore, true)}<br>`;
+        bestPlayScoreDiv.innerHTML += `<br><span class="EV">长期期望得分</span> ${bigNumberWithCommas(tmpMeanScore, true)}<br><span class="EV">得分中位数</span> ${bigNumberWithCommas(tmpMedianScore, true)}<br>`;
         scoreChipsDiv.innerText = '>' + numberWithCommas(tmpBestLowHand[2]);
         scoreMultDiv.innerText = '>' + bigNumberWithCommas(tmpBestLowHand[3]);
       }
