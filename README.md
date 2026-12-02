@@ -1,9 +1,17 @@
-# Balatro 计算器 · 中英双语版
+# Balatro Calculator
 
-[打开网页计算器](https://eetkiller.github.io/balatro-calculator/)
+[Go to site](https://efhiii.github.io/balatro-calculator/)
 
-输入手牌、小丑牌和牌型等级，即可试算本手得分、比较出牌组合和小丑牌顺序。左栏可以切换简体中文和英文，小丑牌支持中英文名称搜索。首次打开时会遵循浏览器的语言偏好，手动选过后会记住。
+This tool lets you input a [Balatro](https://www.playbalatro.com/) hand with a specific scenario of jokers, hand upgrades, and drawn cards, and calculates what the highest scoring play is while showing you both what the play is and what it scores.
 
-本项目基于 [EFHIII 的 Balatro Calculator](https://github.com/EFHIII/balatro-calculator)。部分小丑牌的模拟可能与游戏实际效果有差异。
+You can also use this tool to try and conceive of your "perfect hand" to see what it would score.
 
-中文界面使用 Noto Sans SC Bold 的网页字体子集，字体采用 [SIL 开源字体许可证](assets/NotoSansSC-OFL.txt)。像素字体来自 [m6x11](https://managore.itch.io/m6x11)。项目代码使用 [MIT 许可证](LICENSE)。
+Currently, a couple of the jokers may not work correctly, but most of them do.
+
+font used: https://managore.itch.io/m6x11
+
+Switch between English and Simplified Chinese from the left panel. Joker search accepts names in either language. The calculator uses your browser's language preferences until you choose a language.
+
+简体中文界面可在左栏切换。小丑牌支持中英文名称搜索。
+
+The Simplified Chinese interface uses a subset of Noto Sans SC Bold under the [SIL Open Font License](assets/NotoSansSC-OFL.txt).

@@ -592,13 +592,32 @@ html[lang="zh-CN"] .handLevel {
 }
 
 html[lang="zh-CN"] .tooltip .tooltiptext {
+  box-sizing: border-box;
   width: max-content;
   max-width: min(16em, 65vw);
+  transform: translateX(calc(-50% + var(--tooltip-offset-x, 0px)));
+}
+
+html[lang="zh-CN"] .modifierCard + .tooltiptext,
+html[lang="zh-CN"] .jmodifierCard + .tooltiptext {
+  left: 50%;
+  translate: none;
+}
+
+html[lang="zh-CN"] .tooltiptext .title {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 html[lang="zh-CN"] .tooltiptext .desc {
+  display: block;
+  text-align: center;
   white-space: normal;
   line-height: 1.4;
+}
+
+html[lang="zh-CN"] .tooltiptext .descContent {
+  display: block;
 }
 
 .zhTooltipXMult {
@@ -606,6 +625,7 @@ html[lang="zh-CN"] .tooltiptext .desc {
   color: #fff;
   padding: 0 0.2em;
   border-radius: 0.2em;
+  white-space: nowrap;
 }
 
 #cardsInHand .tooltip:last-child, #bestPlay .tooltip:last-child, #jokerArea .tooltip:last-child {

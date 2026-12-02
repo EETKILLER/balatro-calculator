@@ -15,6 +15,11 @@ const zhCN = {
   'Cards': '扑克牌',
   'Hands': '牌型',
   'Breakdown': '计分明细',
+  'Chips': '筹码',
+  'Mult': '倍率',
+  'Lucky?': '幸运牌触发判定',
+  'Retrigger': '再次触发',
+  'Stone': '石头牌',
   'Edit': '编辑',
   'Count': '数量',
   'Value': '数值',
@@ -68,7 +73,7 @@ const zhCN = {
 
 const zhRanks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const zhSuits = ['红桃', '梅花', '方片', '黑桃'];
-const zhSuitColors = ['#fe5f55', '#424e54', '#fe5f55', '#374649'];
+const zhSuitColors = ['#f11b51', '#074540', '#f15a27', '#242c56'];
 const zhColor = (text, color) => `<span style="color: ${color}">${text}</span>`;
 const zhAttention = text => zhColor(text, '#ff9a00');
 const zhMult = value => `${zhColor(value, '#fe5f55')}倍率`;
@@ -87,7 +92,7 @@ const zhRoom = () => `<br>${zhInactive('（必须有空位）')}`;
 const zhSigned = value => value >= 0 ? `+${value}` : String(value);
 const zhGrowXMult = value => `此牌的倍率系数增加${zhColor(value, '#fe5f55')}`;
 const zhOnHand = (hand, effect) => `打出的牌中<br>包含${zhAttention(hand)}时<br>${effect}`;
-const zhOnSuit = (suit, effect) => `打出的<br>${zhSuit(suit)}花色牌<br>计分时给予${effect}`;
+const zhOnSuit = (suit, effect) => `打出的<br>${zhSuit(suit)}花色牌<br>在计分时给予${effect}`;
 
 const zhModifiers = {
   Foil: () => zhChips('+50'),
@@ -133,7 +138,7 @@ const zhJokers = {
   'Banner': ['旗帜', (value) => `每有一次剩余的<br>${zhAttention('弃牌')}机会<br>${zhChips('+30')}${zhCurrent(zhChips(zhSigned(value * 30)))}`, '剩余弃牌次数'],
   'Mystic Summit': ['神秘之峰', (value) => `剩余${zhAttention(0)}次<br>弃牌机会时<br>${zhMult('+15')}${zhActive(value)}`, '是否生效'],
   'Marble Joker': ['大理石小丑', () => `选择${zhAttention('盲注')}后<br>往牌组加入<br>一张${zhAttention('石头牌')}`],
-  'Loyalty Card': ['积分卡', (value) => `每第${zhAttention(6)}次出牌时<br>给予${zhXMult(4)}${zhCurrent(value % 6 === 0 ? '本手生效' : `还需${value % 6}手`)}`, '剩余手数'],
+  'Loyalty Card': ['积分卡', (value) => `每第${zhAttention(6)}次出牌时<br>给予${zhXMult(4)}${zhCurrent(value === 0 ? '本手生效' : value > 0 ? `还需${value}手` : '未生效')}`, '剩余手数'],
   'Hack': ['烂脱口秀演员', () => `额外触发<br>所有打出的<br>${[2, 3, 4, 5].map(zhAttention).join('、')}`],
   'Misprint': ['印错小丑', () => `随机获得<br>${zhColor('+0', '#fe5f55')}至${zhMult('+23')}`],
   'Steel Joker': ['钢铁小丑', (value) => `${zhAttention('完整牌组')}中每有一张<br>${zhAttention('钢铁牌')}<br>${zhGrowXMult(0.2)}${zhCurrent(zhXMult(Math.round((1 + value * 0.2) * 10) / 10))}`, '钢铁牌数量'],
