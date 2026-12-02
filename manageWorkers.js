@@ -18,7 +18,8 @@ const chipIcon = '<span class="chipIcon"></span>';
 function renderBestPlayName(index) {
   const hand = hands[index];
   const color = hand.level === 1 ? handColors[0] : handColors[((Math.ceil(Math.abs(hand.level) / 6) * 6 + hand.level + 4) % 6) + 1];
-  bestPlayNameDiv.innerHTML = `${hand.name}<span class="nameLvl" style="color: ${color}"> ${levelLabel(hand.level)}</span>`;
+  bestPlayNameDiv.dataset.handIndex = index;
+  bestPlayNameDiv.innerHTML = `${translate(hand.name)}<span class="nameLvl" style="color: ${color}"> ${levelLabel(hand.level)}</span>`;
 }
 
 let optimizeJokers = true;
@@ -408,7 +409,7 @@ function workerMessage(msg) {
       }
       else {
         bestPlayScoreDiv.innerHTML = bigNumberWithCommas(tmpBestLowHand, true) + ' &lt;' + chipIcon + '&lt; ' + bigNumberWithCommas(tmpBestHighHand, true);
-        bestPlayScoreDiv.innerHTML += `<br><span class="EV">长期期望得分</span> ${bigNumberWithCommas(tmpMeanScore, true)}<br><span class="EV">得分中位数</span> ${bigNumberWithCommas(tmpMedianScore, true)}<br>`;
+        bestPlayScoreDiv.innerHTML += `<br><span class="EV" data-i18n="Long-term EV">${translate('Long-term EV')}</span> ${bigNumberWithCommas(tmpMeanScore, true)}<br><span class="EV" data-i18n="Short-term EV">${translate('Short-term EV')}</span> ${bigNumberWithCommas(tmpMedianScore, true)}<br>`;
         scoreChipsDiv.innerText = '>' + numberWithCommas(tmpBestLowHand[2]);
         scoreMultDiv.innerText = '>' + bigNumberWithCommas(tmpBestLowHand[3]);
       }
