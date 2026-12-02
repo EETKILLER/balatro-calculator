@@ -41,7 +41,7 @@ DYN_UI = {
 
 @font-face {
   font-family: 'Balatro Noto Sans SC';
-  src: url('assets/NotoSansSC-Bold.ttf') format('truetype');
+  src: url('assets/NotoSansSC-Bold-UI.woff') format('woff');
   font-style: normal;
   font-weight: 700;
   font-display: swap;
